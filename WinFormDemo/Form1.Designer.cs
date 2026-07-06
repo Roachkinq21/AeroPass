@@ -1,16 +1,9 @@
-﻿namespace WinFormDemo
+namespace WinFormDemo
 {
     partial class Form1
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -18,15 +11,10 @@
                 components.Dispose();
             }
             base.Dispose(disposing);
-
         }
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             this.button1 = new System.Windows.Forms.Button();
@@ -39,155 +27,281 @@
             this.numericUpDown1 = new System.Windows.Forms.NumericUpDown();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
+            this.titleLabel = new System.Windows.Forms.Label();
+            this.subtitleLabel = new System.Windows.Forms.Label();
+            this.generatorPanel = new System.Windows.Forms.Panel();
+            this.generatorHeading = new System.Windows.Forms.Label();
+            this.optionsLabel = new System.Windows.Forms.Label();
+            this.vaultPanel = new System.Windows.Forms.Panel();
+            this.copyHintLabel = new System.Windows.Forms.Label();
+            this.statusLabel = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).BeginInit();
+            this.generatorPanel.SuspendLayout();
+            this.vaultPanel.SuspendLayout();
             this.SuspendLayout();
             // 
             // button1
             // 
-            this.button1.Location = new System.Drawing.Point(30, 235);
-            this.button1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.button1.BackColor = System.Drawing.Color.FromArgb(124, 92, 255);
+            this.button1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.button1.FlatAppearance.BorderSize = 0;
+            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button1.Font = new System.Drawing.Font("Segoe UI Semibold", 10F, System.Drawing.FontStyle.Bold);
+            this.button1.ForeColor = System.Drawing.Color.White;
+            this.button1.Location = new System.Drawing.Point(24, 326);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(252, 24);
-            this.button1.TabIndex = 0;
-            this.button1.Text = "Generate Password";
-            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Size = new System.Drawing.Size(322, 44);
+            this.button1.TabIndex = 5;
+            this.button1.Text = "Generate password";
+            this.button1.UseVisualStyleBackColor = false;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // listBox1
             // 
-            this.listBox1.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.listBox1.BackColor = System.Drawing.Color.FromArgb(20, 24, 38);
+            this.listBox1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.listBox1.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.listBox1.ForeColor = System.Drawing.Color.FromArgb(235, 237, 245);
             this.listBox1.FormattingEnabled = true;
-            this.listBox1.Location = new System.Drawing.Point(335, 65);
-            this.listBox1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.listBox1.HorizontalScrollbar = true;
+            this.listBox1.ItemHeight = 23;
+            this.listBox1.Location = new System.Drawing.Point(24, 82);
             this.listBox1.Name = "listBox1";
-            this.listBox1.Size = new System.Drawing.Size(289, 368);
-            this.listBox1.TabIndex = 1;
+            this.listBox1.Size = new System.Drawing.Size(402, 255);
+            this.listBox1.TabIndex = 6;
             this.listBox1.SelectedIndexChanged += new System.EventHandler(this.listBox1_SelectedIndexChanged);
             // 
             // checkBox1
             // 
-            this.checkBox1.AccessibleName = "Use Special Characters";
             this.checkBox1.AutoSize = true;
-            this.checkBox1.ForeColor = System.Drawing.Color.MintCream;
-            this.checkBox1.Location = new System.Drawing.Point(30, 156);
-            this.checkBox1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.checkBox1.Checked = true;
+            this.checkBox1.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.checkBox1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.checkBox1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.checkBox1.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.checkBox1.ForeColor = System.Drawing.Color.FromArgb(220, 222, 232);
+            this.checkBox1.Location = new System.Drawing.Point(24, 232);
             this.checkBox1.Name = "checkBox1";
-            this.checkBox1.Size = new System.Drawing.Size(116, 17);
+            this.checkBox1.Size = new System.Drawing.Size(169, 25);
             this.checkBox1.TabIndex = 2;
-            this.checkBox1.Text = "Include Uppercase";
+            this.checkBox1.Text = "Include uppercase";
             this.checkBox1.UseVisualStyleBackColor = true;
             this.checkBox1.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
             // 
             // checkBox2
             // 
             this.checkBox2.AutoSize = true;
-            this.checkBox2.ForeColor = System.Drawing.Color.MintCream;
-            this.checkBox2.Location = new System.Drawing.Point(30, 177);
-            this.checkBox2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.checkBox2.Checked = true;
+            this.checkBox2.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.checkBox2.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.checkBox2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.checkBox2.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.checkBox2.ForeColor = System.Drawing.Color.FromArgb(220, 222, 232);
+            this.checkBox2.Location = new System.Drawing.Point(24, 263);
             this.checkBox2.Name = "checkBox2";
-            this.checkBox2.Size = new System.Drawing.Size(106, 17);
+            this.checkBox2.Size = new System.Drawing.Size(154, 25);
             this.checkBox2.TabIndex = 3;
-            this.checkBox2.Text = "Include Numbers";
+            this.checkBox2.Text = "Include numbers";
             this.checkBox2.UseVisualStyleBackColor = true;
             this.checkBox2.CheckedChanged += new System.EventHandler(this.checkBox2_CheckedChanged);
             // 
             // textBox1
             // 
-            this.textBox1.Location = new System.Drawing.Point(30, 65);
-            this.textBox1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.textBox1.BackColor = System.Drawing.Color.FromArgb(20, 24, 38);
+            this.textBox1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.textBox1.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.textBox1.ForeColor = System.Drawing.Color.White;
+            this.textBox1.Location = new System.Drawing.Point(24, 93);
             this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(252, 20);
-            this.textBox1.TabIndex = 4;
+            this.textBox1.Size = new System.Drawing.Size(322, 32);
+            this.textBox1.TabIndex = 0;
             this.textBox1.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
             // 
             // Passwords
             // 
-            this.Passwords.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.Passwords.AutoSize = true;
-            this.Passwords.Font = new System.Drawing.Font("Franklin Gothic Medium Cond", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Passwords.ForeColor = System.Drawing.Color.MintCream;
-            this.Passwords.Location = new System.Drawing.Point(331, 38);
+            this.Passwords.Font = new System.Drawing.Font("Segoe UI Semibold", 15F, System.Drawing.FontStyle.Bold);
+            this.Passwords.ForeColor = System.Drawing.Color.White;
+            this.Passwords.Location = new System.Drawing.Point(18, 18);
             this.Passwords.Name = "Passwords";
-            this.Passwords.Size = new System.Drawing.Size(83, 24);
+            this.Passwords.Size = new System.Drawing.Size(198, 35);
             this.Passwords.TabIndex = 7;
-            this.Passwords.Text = "Passwords";
+            this.Passwords.Text = "Password vault";
             // 
             // checkBox3
             // 
             this.checkBox3.AutoSize = true;
-            this.checkBox3.ForeColor = System.Drawing.Color.MintCream;
-            this.checkBox3.Location = new System.Drawing.Point(30, 198);
-            this.checkBox3.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.checkBox3.Checked = true;
+            this.checkBox3.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.checkBox3.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.checkBox3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.checkBox3.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.checkBox3.ForeColor = System.Drawing.Color.FromArgb(220, 222, 232);
+            this.checkBox3.Location = new System.Drawing.Point(24, 294);
             this.checkBox3.Name = "checkBox3";
-            this.checkBox3.Size = new System.Drawing.Size(153, 17);
-            this.checkBox3.TabIndex = 8;
-            this.checkBox3.Text = "Include Special Characters";
+            this.checkBox3.Size = new System.Drawing.Size(207, 25);
+            this.checkBox3.TabIndex = 4;
+            this.checkBox3.Text = "Include special characters";
             this.checkBox3.UseVisualStyleBackColor = true;
             this.checkBox3.CheckedChanged += new System.EventHandler(this.checkBox3_CheckedChanged);
             // 
             // numericUpDown1
             // 
-            this.numericUpDown1.Location = new System.Drawing.Point(30, 112);
-            this.numericUpDown1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.numericUpDown1.Minimum = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
+            this.numericUpDown1.BackColor = System.Drawing.Color.FromArgb(20, 24, 38);
+            this.numericUpDown1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.numericUpDown1.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.numericUpDown1.ForeColor = System.Drawing.Color.White;
+            this.numericUpDown1.Location = new System.Drawing.Point(24, 161);
+            this.numericUpDown1.Maximum = new decimal(new int[] { 64, 0, 0, 0 });
+            this.numericUpDown1.Minimum = new decimal(new int[] { 10, 0, 0, 0 });
             this.numericUpDown1.Name = "numericUpDown1";
-            this.numericUpDown1.Size = new System.Drawing.Size(120, 20);
-            this.numericUpDown1.TabIndex = 9;
-            this.numericUpDown1.Value = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
+            this.numericUpDown1.Size = new System.Drawing.Size(118, 32);
+            this.numericUpDown1.TabIndex = 1;
+            this.numericUpDown1.Value = new decimal(new int[] { 16, 0, 0, 0 });
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.ForeColor = System.Drawing.Color.MintCream;
-            this.label1.Location = new System.Drawing.Point(27, 50);
+            this.label1.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
+            this.label1.ForeColor = System.Drawing.Color.FromArgb(168, 172, 190);
+            this.label1.Location = new System.Drawing.Point(20, 66);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(82, 13);
+            this.label1.Size = new System.Drawing.Size(118, 20);
             this.label1.TabIndex = 10;
-            this.label1.Text = "Password Label";
+            this.label1.Text = "PASSWORD FOR";
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.ForeColor = System.Drawing.Color.MintCream;
-            this.label2.Location = new System.Drawing.Point(30, 97);
+            this.label2.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
+            this.label2.ForeColor = System.Drawing.Color.FromArgb(168, 172, 190);
+            this.label2.Location = new System.Drawing.Point(20, 134);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(89, 13);
+            this.label2.Size = new System.Drawing.Size(65, 20);
             this.label2.TabIndex = 11;
-            this.label2.Text = "Password Length";
+            this.label2.Text = "LENGTH";
+            // 
+            // titleLabel
+            // 
+            this.titleLabel.AutoSize = true;
+            this.titleLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 26F, System.Drawing.FontStyle.Bold);
+            this.titleLabel.ForeColor = System.Drawing.Color.White;
+            this.titleLabel.Location = new System.Drawing.Point(27, 19);
+            this.titleLabel.Name = "titleLabel";
+            this.titleLabel.Size = new System.Drawing.Size(206, 60);
+            this.titleLabel.TabIndex = 12;
+            this.titleLabel.Text = "AeroPass";
+            // 
+            // subtitleLabel
+            // 
+            this.subtitleLabel.AutoSize = true;
+            this.subtitleLabel.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.subtitleLabel.ForeColor = System.Drawing.Color.FromArgb(155, 160, 181);
+            this.subtitleLabel.Location = new System.Drawing.Point(34, 77);
+            this.subtitleLabel.Name = "subtitleLabel";
+            this.subtitleLabel.Size = new System.Drawing.Size(321, 23);
+            this.subtitleLabel.TabIndex = 13;
+            this.subtitleLabel.Text = "Create strong passwords and keep them close.";
+            // 
+            // generatorPanel
+            // 
+            this.generatorPanel.BackColor = System.Drawing.Color.FromArgb(34, 39, 57);
+            this.generatorPanel.Controls.Add(this.generatorHeading);
+            this.generatorPanel.Controls.Add(this.label1);
+            this.generatorPanel.Controls.Add(this.textBox1);
+            this.generatorPanel.Controls.Add(this.label2);
+            this.generatorPanel.Controls.Add(this.numericUpDown1);
+            this.generatorPanel.Controls.Add(this.optionsLabel);
+            this.generatorPanel.Controls.Add(this.checkBox1);
+            this.generatorPanel.Controls.Add(this.checkBox2);
+            this.generatorPanel.Controls.Add(this.checkBox3);
+            this.generatorPanel.Controls.Add(this.button1);
+            this.generatorPanel.Location = new System.Drawing.Point(32, 120);
+            this.generatorPanel.Name = "generatorPanel";
+            this.generatorPanel.Size = new System.Drawing.Size(370, 394);
+            this.generatorPanel.TabIndex = 14;
+            // 
+            // generatorHeading
+            // 
+            this.generatorHeading.AutoSize = true;
+            this.generatorHeading.Font = new System.Drawing.Font("Segoe UI Semibold", 15F, System.Drawing.FontStyle.Bold);
+            this.generatorHeading.ForeColor = System.Drawing.Color.White;
+            this.generatorHeading.Location = new System.Drawing.Point(18, 18);
+            this.generatorHeading.Name = "generatorHeading";
+            this.generatorHeading.Size = new System.Drawing.Size(236, 35);
+            this.generatorHeading.TabIndex = 12;
+            this.generatorHeading.Text = "Create a password";
+            // 
+            // optionsLabel
+            // 
+            this.optionsLabel.AutoSize = true;
+            this.optionsLabel.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold);
+            this.optionsLabel.ForeColor = System.Drawing.Color.FromArgb(168, 172, 190);
+            this.optionsLabel.Location = new System.Drawing.Point(20, 205);
+            this.optionsLabel.Name = "optionsLabel";
+            this.optionsLabel.Size = new System.Drawing.Size(72, 20);
+            this.optionsLabel.TabIndex = 13;
+            this.optionsLabel.Text = "OPTIONS";
+            // 
+            // vaultPanel
+            // 
+            this.vaultPanel.BackColor = System.Drawing.Color.FromArgb(34, 39, 57);
+            this.vaultPanel.Controls.Add(this.Passwords);
+            this.vaultPanel.Controls.Add(this.copyHintLabel);
+            this.vaultPanel.Controls.Add(this.listBox1);
+            this.vaultPanel.Controls.Add(this.statusLabel);
+            this.vaultPanel.Location = new System.Drawing.Point(420, 120);
+            this.vaultPanel.Name = "vaultPanel";
+            this.vaultPanel.Size = new System.Drawing.Size(450, 394);
+            this.vaultPanel.TabIndex = 15;
+            // 
+            // copyHintLabel
+            // 
+            this.copyHintLabel.AutoSize = true;
+            this.copyHintLabel.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.copyHintLabel.ForeColor = System.Drawing.Color.FromArgb(155, 160, 181);
+            this.copyHintLabel.Location = new System.Drawing.Point(20, 55);
+            this.copyHintLabel.Name = "copyHintLabel";
+            this.copyHintLabel.Size = new System.Drawing.Size(212, 20);
+            this.copyHintLabel.TabIndex = 8;
+            this.copyHintLabel.Text = "Select an entry to copy it.";
+            // 
+            // statusLabel
+            // 
+            this.statusLabel.AutoSize = true;
+            this.statusLabel.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.statusLabel.ForeColor = System.Drawing.Color.FromArgb(119, 214, 170);
+            this.statusLabel.Location = new System.Drawing.Point(20, 352);
+            this.statusLabel.Name = "statusLabel";
+            this.statusLabel.Size = new System.Drawing.Size(166, 20);
+            this.statusLabel.TabIndex = 9;
+            this.statusLabel.Text = "Ready to generate.";
             // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AcceptButton = this.button1;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.SteelBlue;
-            this.ClientSize = new System.Drawing.Size(653, 470);
-            this.Controls.Add(this.label2);
-            this.Controls.Add(this.label1);
-            this.Controls.Add(this.numericUpDown1);
-            this.Controls.Add(this.checkBox3);
-            this.Controls.Add(this.Passwords);
-            this.Controls.Add(this.textBox1);
-            this.Controls.Add(this.checkBox2);
-            this.Controls.Add(this.checkBox1);
-            this.Controls.Add(this.listBox1);
-            this.Controls.Add(this.button1);
+            this.BackColor = System.Drawing.Color.FromArgb(15, 18, 30);
+            this.ClientSize = new System.Drawing.Size(902, 548);
+            this.Controls.Add(this.vaultPanel);
+            this.Controls.Add(this.generatorPanel);
+            this.Controls.Add(this.subtitleLabel);
+            this.Controls.Add(this.titleLabel);
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.MaximizeBox = false;
             this.Name = "Form1";
-            this.Text = "AeroPass";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "AeroPass Password Manager";
             this.Load += new System.EventHandler(this.Form1_Load);
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).EndInit();
+            this.generatorPanel.ResumeLayout(false);
+            this.generatorPanel.PerformLayout();
+            this.vaultPanel.ResumeLayout(false);
+            this.vaultPanel.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
-
         }
 
         #endregion
@@ -202,6 +316,13 @@
         private System.Windows.Forms.NumericUpDown numericUpDown1;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label titleLabel;
+        private System.Windows.Forms.Label subtitleLabel;
+        private System.Windows.Forms.Panel generatorPanel;
+        private System.Windows.Forms.Label generatorHeading;
+        private System.Windows.Forms.Label optionsLabel;
+        private System.Windows.Forms.Panel vaultPanel;
+        private System.Windows.Forms.Label copyHintLabel;
+        private System.Windows.Forms.Label statusLabel;
     }
 }
-
