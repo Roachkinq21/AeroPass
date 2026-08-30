@@ -37,6 +37,7 @@ namespace WinFormDemo
             this.generatorHeading = new System.Windows.Forms.Label();
             this.optionsLabel = new System.Windows.Forms.Label();
             this.vaultPanel = new System.Windows.Forms.Panel();
+            this.Delete = new System.Windows.Forms.Button();
             this.copyHintLabel = new System.Windows.Forms.Label();
             this.statusLabel = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).BeginInit();
@@ -248,6 +249,7 @@ namespace WinFormDemo
             // vaultPanel
             // 
             this.vaultPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(39)))), ((int)(((byte)(57)))));
+            this.vaultPanel.Controls.Add(this.Delete);
             this.vaultPanel.Controls.Add(this.Passwords);
             this.vaultPanel.Controls.Add(this.copyHintLabel);
             this.vaultPanel.Controls.Add(this.listBox1);
@@ -256,6 +258,21 @@ namespace WinFormDemo
             this.vaultPanel.Name = "vaultPanel";
             this.vaultPanel.Size = new System.Drawing.Size(439, 376);
             this.vaultPanel.TabIndex = 15;
+            // 
+            // Delete
+            // 
+            this.Delete.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(124)))), ((int)(((byte)(92)))), ((int)(((byte)(255)))));
+            this.Delete.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.Delete.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.Delete.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Delete.ForeColor = System.Drawing.Color.White;
+            this.Delete.Location = new System.Drawing.Point(310, 331);
+            this.Delete.Name = "Delete";
+            this.Delete.Size = new System.Drawing.Size(103, 35);
+            this.Delete.TabIndex = 5;
+            this.Delete.Text = "Delete";
+            this.Delete.UseVisualStyleBackColor = false;
+            this.Delete.Click += new System.EventHandler(this.Delete_Click_1);
             // 
             // copyHintLabel
             // 
@@ -302,6 +319,8 @@ namespace WinFormDemo
             this.ResumeLayout(false);
             this.PerformLayout();
         }
+
+        private System.Windows.Forms.Button Delete;
 
         #endregion
 

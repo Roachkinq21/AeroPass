@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Drawing;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 
@@ -37,6 +38,8 @@ namespace WinFormDemo
             var separatorIndex = selectedItem.LastIndexOf(" = ", StringComparison.Ordinal);
             if (separatorIndex < 0)
                 return;
+            
+            
 
             String password = selectedItem.Substring(separatorIndex + 3);
             Clipboard.SetText(password);
@@ -127,6 +130,17 @@ namespace WinFormDemo
         private void checkBox3_CheckedChanged(object sender, EventArgs e)
         {
             var includeSpecialCharacters = checkBox3.Checked;
+        }
+        
+        private void Delete_Click_1(object sender, EventArgs e)
+        {
+            if(listBox1.SelectedIndex < 0) return;
+            listBox1.Items.RemoveAt(listBox1.SelectedIndex);
+            
+            File.WriteAllLines(
+                PasswordFileName,
+                listBox1.Items.Cast<string>());
+
         }
     }
 }
