@@ -1,19 +1,16 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
 using System.IO;
-using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Xml.Serialization;
+
 
 namespace WinFormDemo
 {
     public partial class Form1 : Form
     {
+        private const string PasswordFileName = "password.txt";
+
         public Form1()
         {
             InitializeComponent();
@@ -21,7 +18,14 @@ namespace WinFormDemo
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            
+            if (!File.Exists(PasswordFileName))
+                return;
+
+            foreach (string line in File.ReadLines(PasswordFileName))
+            {
+                if (!String.IsNullOrWhiteSpace(line))
+                    listBox1.Items.Add(line);
+            }
         }
 
         private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
@@ -29,14 +33,14 @@ namespace WinFormDemo
             if (listBox1.SelectedItem == null)
                 return;
 
-            String selectedItem = listBox1.SelectedItem.ToString();
-            int separatorIndex = selectedItem.LastIndexOf(" = ", StringComparison.Ordinal);
+            var selectedItem = listBox1.SelectedItem.ToString();
+            var separatorIndex = selectedItem.LastIndexOf(" = ", StringComparison.Ordinal);
             if (separatorIndex < 0)
                 return;
 
             String password = selectedItem.Substring(separatorIndex + 3);
             Clipboard.SetText(password);
-            statusLabel.Text = "Password copied to clipboard.";
+            statusLabel.Text = @"Password copied to clipboard.";
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -44,25 +48,42 @@ namespace WinFormDemo
             if (String.IsNullOrWhiteSpace(textBox1.Text))
             {
                 statusLabel.ForeColor = Color.FromArgb(255, 184, 108);
-                statusLabel.Text = "Add a label before generating.";
+                statusLabel.Text = @"Add a label before generating.";
                 textBox1.Focus();
                 return;
             }
 
-            String password = passwordGenerator((int)numericUpDown1.Value, checkBox1.Checked, true, checkBox2.Checked, checkBox3.Checked);
+            String password = PasswordGenerator((int)numericUpDown1.Value, checkBox1.Checked, true, checkBox2.Checked,
+                checkBox3.Checked);
             String label = textBox1.Text.Trim();
-            listBox1.Items.Add(label + " = " + password);
-            statusLabel.ForeColor = Color.FromArgb(119, 214, 170);
-            statusLabel.Text = "Password generated successfully.";
-            textBox1.Clear();
+            String generatedPassword = label + " = " + password;
+
+            try
+            {
+                File.AppendAllLines(PasswordFileName, new[] { generatedPassword });
+                listBox1.Items.Add(generatedPassword);
+                statusLabel.ForeColor = Color.FromArgb(119, 214, 170);
+                statusLabel.Text = @"Password generated successfully.";
+                textBox1.Clear();
+            }
+            catch (IOException)
+            {
+                statusLabel.ForeColor = Color.IndianRed;
+                statusLabel.Text = @"Could not save the password.";
+            }
+            catch (UnauthorizedAccessException)
+            {
+                statusLabel.ForeColor = Color.IndianRed;
+                statusLabel.Text = @"No permission to save the password.";
+            }
         }
 
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
-
         }
 
-        public string passwordGenerator(int length, bool includeUppercase, bool includeLowercase, bool includeNumbers, bool includeSpecialChars)
+        private string PasswordGenerator(int length, bool includeUppercase, bool includeLowercase, bool includeNumbers,
+            bool includeSpecialChars)
         {
             const string uppercaseChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
             const string lowercaseChars = "abcdefghijklmnopqrstuvwxyz";
@@ -89,22 +110,23 @@ namespace WinFormDemo
                 int index = random.Next(characterSet.Length);
                 password.Append(characterSet[index]);
             }
+
             return password.ToString();
         }
 
         private void checkBox1_CheckedChanged(object sender, EventArgs e)
         {
-            bool includeUppercase = checkBox1.Checked;
+            var includeUppercase = checkBox1.Checked;
         }
 
         private void checkBox2_CheckedChanged(object sender, EventArgs e)
         {
-            bool includeNumbers= checkBox2.Checked;
+            var includeNumbers = checkBox2.Checked;
         }
 
         private void checkBox3_CheckedChanged(object sender, EventArgs e)
         {
-            bool includeSpecialCharacters = checkBox3.Checked;
+            var includeSpecialCharacters = checkBox3.Checked;
         }
     }
 }
