@@ -38,8 +38,7 @@ namespace WinFormDemo
             var separatorIndex = selectedItem.LastIndexOf(" = ", StringComparison.Ordinal);
             if (separatorIndex < 0)
                 return;
-            
-            
+
 
             String password = selectedItem.Substring(separatorIndex + 3);
             Clipboard.SetText(password);
@@ -131,16 +130,33 @@ namespace WinFormDemo
         {
             var includeSpecialCharacters = checkBox3.Checked;
         }
-        
-        private void Delete_Click_1(object sender, EventArgs e)
-        {
-            if(listBox1.SelectedIndex < 0) return;
-            listBox1.Items.RemoveAt(listBox1.SelectedIndex);
-            
-            File.WriteAllLines(
-                PasswordFileName,
-                listBox1.Items.Cast<string>());
 
+        private void Delete_Click(object sender, EventArgs e)
+        {
+            var result = MessageBox.Show(@"Delete the selected password?", @"Confirmation", MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
+            {
+                if (listBox1.SelectedIndex < 0) return;
+                listBox1.Items.RemoveAt(listBox1.SelectedIndex);
+
+                File.WriteAllLines(
+                    PasswordFileName,
+                    listBox1.Items.Cast<string>());
+            }
+            else
+            {
+                return;
+            }
+            
+            
+            
+        }
+
+        private void DeletionScript()
+        {
+            return;
         }
     }
 }
