@@ -153,10 +153,6 @@ namespace WinFormDemo
             
             
         }
-
-        private void DeletionScript()
-        {
-            return;
-        }
+        
     }
 }
