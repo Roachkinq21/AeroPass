@@ -1,7 +1,76 @@
+# AeroPass
+
 A lightweight and private password manager that has no connection to any database, only local to your PC.
-</br>
-TODO: </br>
-✔️ Make a working early prototype </br>
-✔️ Include checkboxes disclosing what should be included in the password </br>
-✔️ develop a secure sign-in </br>
-✔️ Pretty up the interface </br>
+
+![AeroPass main window](WinFormDemo/Images/aeropassPic.png)
+
+## Features
+
+- Generate passwords from 10 to 64 characters, with optional uppercase letters, numbers and special characters
+- Save passwords you already have
+- Passwords are hidden on screen, with a Show/Hide button
+- Click an entry to copy its password
+- The password file is encrypted using your Windows account
+
+## Requirements
+
+- Windows
+- [Git](https://git-scm.com/download/win)
+- [.NET Framework 4.7.2 Developer Pack](https://dotnet.microsoft.com/download/dotnet-framework/net472)
+- One of:
+  - Visual Studio 2022 (17.14 or newer) with the **.NET desktop development** workload
+  - A recent version of JetBrains Rider
+
+## Install and run
+
+1. Clone the repository:
+
+   ```
+   git clone https://github.com/Roachkinq21/AeroPass.git
+   cd AeroPass
+   ```
+
+2. Open `WinFormDemo.slnx` in Visual Studio or Rider.
+3. Run the `WinFormDemo` project (`F5` in Visual Studio, or the **Run** button in Rider).
+
+After the first build, you can also start the app by double-clicking `WinFormDemo\bin\Debug\WinFormDemo.exe`.
+
+## Try it out
+
+Use made-up passwords while you're testing.
+
+1. **Generate a password:** in the top **Password for** box, type a name such as `GitHub`, choose a length and options, then click **Generate password**.
+2. **Add your own:** in the lower panel, fill in both **Password for** and **Password**, then click **Add Password**.
+3. **Copy:** click an entry in the list, then paste it into Notepad. Only the password is copied.
+4. **Show or hide:** click **Show/Hide** to reveal the passwords, and click it again to hide them.
+5. **Delete:** select an entry, click **Delete** and confirm.
+6. **Check that it saves:** close the app and open it again. Your entries should still be there.
+
+## Where your passwords are stored
+
+Passwords are saved in `password.dat`, next to `WinFormDemo.exe`. It is encrypted with Windows data protection (DPAPI), so there is no master password to remember.
+
+- Anyone using your Windows account can open the app and see the passwords.
+- The file can't be opened from another Windows account or PC, so copying it is not a backup. Reinstalling Windows also makes it unreadable.
+- If there is no `password.dat` but there is a plain text `password.txt` next to the app, its entries are imported and `password.txt` is deleted.
+
+## Known issues
+
+This is an early prototype, so don't rely on it for important passwords yet.
+
+- Clicking an entry that was saved with an empty password crashes the app.
+- Status messages are hidden behind the password list. For example, nothing visible happens if you click **Generate password** without a name.
+- After you delete an entry, `password.dat` is stored as plain text until the app is closed. If the app doesn't close normally, it will fail to open the file next time.
+- The generator uses `Random`, which is not designed for creating secure passwords.
+
+## Troubleshooting
+
+- **Build says the .NET Framework 4.7.2 reference assemblies were not found:** install the Developer Pack listed above, then restart your IDE.
+- **Build fails on `Form1.resx` after downloading a ZIP instead of cloning:** right-click the ZIP, choose **Properties**, tick **Unblock**, then extract it again.
+
+## TODO
+
+- ✔️ Make a working early prototype
+- ✔️ Include checkboxes disclosing what should be included in the password
+- ✔️ develop a secure sign-in
+- ✔️ Pretty up the interface
