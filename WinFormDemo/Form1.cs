@@ -4,12 +4,13 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
+using System.Security.Cryptography;
 
 namespace WinFormDemo
 {
     public partial class Form1 : Form
     {
-        private const string PasswordFileName = "password.txt";
+        private const string PasswordFileName = "password.dat";
         private const string Separator = " = ";
         private const string Mask = "**********";
         private bool showPasswords;
@@ -18,20 +19,61 @@ namespace WinFormDemo
         {
             InitializeComponent();
             listBox1.Format += listBox1_Format;
+            FormClosing += Form1_FormClosing;
         }
 
+        private void Form1_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            SaveFile();
+        }
+
+        private void SaveFile()
+        {
+            string text = String.Join("\n", listBox1.Items.Cast<string>());
+            byte[] encrypted = ProtectedData.Protect(Encoding.UTF8.GetBytes(text), null, DataProtectionScope.CurrentUser);
+            File.WriteAllBytes(PasswordFileName, encrypted);
+        }
+
+        
         private void Form1_Load(object sender, EventArgs e)
         {
-            if (!File.Exists(PasswordFileName))
-                return;
+            string[] lines = new string[0];
+            bool importing = !File.Exists(PasswordFileName) && File.Exists("password.txt");
 
-            foreach (string line in File.ReadLines(PasswordFileName))
+            if (importing)
+            {
+                lines = File.ReadAllLines("password.txt");
+            }
+            else if (File.Exists(PasswordFileName))
+            {
+                try
+                {
+                    byte[] decrypted = ProtectedData.Unprotect(File.ReadAllBytes(PasswordFileName), null,
+                        DataProtectionScope.CurrentUser);
+                    lines = Encoding.UTF8.GetString(decrypted).Split('\n');
+                }
+                catch (CryptographicException)
+                {
+                    // Quit without saving, so the file isn't overwritten with an empty list
+                    MessageBox.Show(@"Could not decrypt the password file.");
+                    Environment.Exit(1);
+                }
+            }
+
+            foreach (string line in lines)
             {
                 if (!String.IsNullOrWhiteSpace(line))
                     listBox1.Items.Add(line);
             }
+
+            if (importing)
+            {
+                SaveFile();
+                File.Delete("password.txt");
+            }
         }
 
+        
         // Adding passwords
 
         private void button1_Click(object sender, EventArgs e)
@@ -150,8 +192,8 @@ namespace WinFormDemo
         {
             try
             {
-                File.AppendAllLines(PasswordFileName, new[] { generatedPassword });
                 listBox1.Items.Add(generatedPassword);
+                SaveFile();
                 ShowStatus(@"Password generated successfully.", Color.FromArgb(119, 214, 170));
                 textBox1.Clear();
             }

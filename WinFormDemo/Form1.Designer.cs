@@ -57,7 +57,7 @@ namespace WinFormDemo
             // 
             // button1
             // 
-            this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(124)))), ((int)(((byte)(92)))), ((int)(((byte)(255)))));
+            this.button1.BackColor = System.Drawing.Color.RoyalBlue;
             this.button1.Cursor = System.Windows.Forms.Cursors.Hand;
             this.button1.FlatAppearance.BorderSize = 0;
             this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -83,7 +83,7 @@ namespace WinFormDemo
             this.listBox1.Location = new System.Drawing.Point(24, 82);
             this.listBox1.Name = "listBox1";
             this.listBox1.Size = new System.Drawing.Size(390, 444);
-            this.listBox1.TabIndex = 6;
+            this.listBox1.TabIndex = 9;
             this.listBox1.SelectedIndexChanged += new System.EventHandler(this.listBox1_SelectedIndexChanged);
             // 
             // checkBox1
@@ -257,9 +257,9 @@ namespace WinFormDemo
             // 
             // togglePasswordsButton
             // 
-            this.togglePasswordsButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(124)))), ((int)(((byte)(92)))), ((int)(((byte)(255)))));
+            this.togglePasswordsButton.BackColor = System.Drawing.Color.RoyalBlue;
             this.togglePasswordsButton.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.togglePasswordsButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.togglePasswordsButton.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.togglePasswordsButton.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.togglePasswordsButton.ForeColor = System.Drawing.Color.White;
             this.togglePasswordsButton.Location = new System.Drawing.Point(192, 543);
@@ -272,15 +272,15 @@ namespace WinFormDemo
             // 
             // Delete
             // 
-            this.Delete.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(124)))), ((int)(((byte)(92)))), ((int)(((byte)(255)))));
+            this.Delete.BackColor = System.Drawing.Color.RoyalBlue;
             this.Delete.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.Delete.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.Delete.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.Delete.Font = new System.Drawing.Font("Segoe UI Semibold", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Delete.ForeColor = System.Drawing.Color.White;
             this.Delete.Location = new System.Drawing.Point(311, 543);
             this.Delete.Name = "Delete";
             this.Delete.Size = new System.Drawing.Size(103, 35);
-            this.Delete.TabIndex = 5;
+            this.Delete.TabIndex = 11;
             this.Delete.Text = "Delete";
             this.Delete.UseVisualStyleBackColor = false;
             this.Delete.Click += new System.EventHandler(this.Delete_Click);
@@ -339,7 +339,7 @@ namespace WinFormDemo
             this.CustomPass.Location = new System.Drawing.Point(24, 120);
             this.CustomPass.Name = "CustomPass";
             this.CustomPass.Size = new System.Drawing.Size(322, 27);
-            this.CustomPass.TabIndex = 13;
+            this.CustomPass.TabIndex = 7;
             // 
             // label3
             // 
@@ -371,11 +371,11 @@ namespace WinFormDemo
             this.CustomLabel.Location = new System.Drawing.Point(24, 58);
             this.CustomLabel.Name = "CustomLabel";
             this.CustomLabel.Size = new System.Drawing.Size(322, 27);
-            this.CustomLabel.TabIndex = 0;
+            this.CustomLabel.TabIndex = 6;
             // 
             // AddPassword
             // 
-            this.AddPassword.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(124)))), ((int)(((byte)(92)))), ((int)(((byte)(255)))));
+            this.AddPassword.BackColor = System.Drawing.Color.RoyalBlue;
             this.AddPassword.Cursor = System.Windows.Forms.Cursors.Hand;
             this.AddPassword.FlatAppearance.BorderSize = 0;
             this.AddPassword.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -384,7 +384,7 @@ namespace WinFormDemo
             this.AddPassword.Location = new System.Drawing.Point(24, 186);
             this.AddPassword.Name = "AddPassword";
             this.AddPassword.Size = new System.Drawing.Size(322, 44);
-            this.AddPassword.TabIndex = 5;
+            this.AddPassword.TabIndex = 8;
             this.AddPassword.Text = "Add Password";
             this.AddPassword.UseVisualStyleBackColor = false;
             this.AddPassword.Click += new System.EventHandler(this.AddPassword_Click_1);
