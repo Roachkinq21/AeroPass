@@ -60,14 +60,12 @@ This is an early prototype, so don't rely on it for important passwords yet.
 
 - The generator uses `Random`, which is not designed for creating secure passwords.
 
-## Troubleshooting
+## Why I made this
 
-- **Build says the .NET Framework 4.7.2 reference assemblies were not found:** install the Developer Pack listed above, then restart your IDE.
-- **Build fails on `Form1.resx` after downloading a ZIP instead of cloning:** right-click the ZIP, choose **Properties**, tick **Unblock**, then extract it again.
-
-## TODO
-
-- ✔️ Make a working early prototype
-- ✔️ Include checkboxes disclosing what should be included in the password
-- ✔️ develop a secure sign-in
-- ✔️ Pretty up the interface
+There are a few reasons why I chose to develop this program:
+- to build my portfolio</br>
+    I am a recent graduate with a bachelor's in computer science, and I wish to work in the industry and further develop my own knowledge of coding in a deeper level.
+- to find a balance between man-made and agentic coding</br>
+    In a world that is being taken over by AI, vibe coding has been infesting the far corners of the internet. While I have a firm stance agains generative AI in a creative space, I do find some merit in agentic AI in the programming space. I want to find the balance of allowing AI to help me code, while still understanding the software I am making. I want to try to avoid vibe coding while still pursuing to make the things that I want faster.
+- to allow people an alternative password manager that isn't connected to a database</br>
+    I have a massive fear of my data being public information, and I am especially careful with my passwords, not wanting my secure information to be leaked. I wanted to make a simple app that allows users to store their passwords on their personal device.
