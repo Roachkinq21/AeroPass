@@ -153,6 +153,33 @@ namespace WinFormDemo
             
             
         }
-        
+
+
+
+        private void AddPassword_Click_1(object sender, EventArgs e)
+        {
+            String label = CustomLabel.Text.Trim();
+            String password = CustomPass.Text.Trim();
+            String generatedPassword = label + " = " + password;
+
+            try
+            {
+                File.AppendAllLines(PasswordFileName, new[] { generatedPassword });
+                listBox1.Items.Add(generatedPassword);
+                statusLabel.ForeColor = Color.FromArgb(119, 214, 170);
+                statusLabel.Text = @"Password generated successfully.";
+                textBox1.Clear();
+            }
+            catch (IOException)
+            {
+                statusLabel.ForeColor = Color.IndianRed;
+                statusLabel.Text = @"Could not save the password.";
+            }
+            catch (UnauthorizedAccessException)
+            {
+                statusLabel.ForeColor = Color.IndianRed;
+                statusLabel.Text = @"No permission to save the password.";
+            }
+        }
     }
 }
