@@ -36,6 +36,7 @@ namespace WinFormDemo
             this.generatorHeading = new System.Windows.Forms.Label();
             this.optionsLabel = new System.Windows.Forms.Label();
             this.vaultPanel = new System.Windows.Forms.Panel();
+            this.togglePasswordsButton = new System.Windows.Forms.Button();
             this.Delete = new System.Windows.Forms.Button();
             this.copyHintLabel = new System.Windows.Forms.Label();
             this.statusLabel = new System.Windows.Forms.Label();
@@ -100,7 +101,6 @@ namespace WinFormDemo
             this.checkBox1.TabIndex = 2;
             this.checkBox1.Text = "Include uppercase";
             this.checkBox1.UseVisualStyleBackColor = true;
-            this.checkBox1.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
             // 
             // checkBox2
             // 
@@ -117,7 +117,6 @@ namespace WinFormDemo
             this.checkBox2.TabIndex = 3;
             this.checkBox2.Text = "Include numbers";
             this.checkBox2.UseVisualStyleBackColor = true;
-            this.checkBox2.CheckedChanged += new System.EventHandler(this.checkBox2_CheckedChanged);
             // 
             // textBox1
             // 
@@ -129,7 +128,6 @@ namespace WinFormDemo
             this.textBox1.Name = "textBox1";
             this.textBox1.Size = new System.Drawing.Size(322, 27);
             this.textBox1.TabIndex = 0;
-            this.textBox1.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
             // 
             // Passwords
             // 
@@ -157,7 +155,6 @@ namespace WinFormDemo
             this.checkBox3.TabIndex = 4;
             this.checkBox3.Text = "Include special characters";
             this.checkBox3.UseVisualStyleBackColor = true;
-            this.checkBox3.CheckedChanged += new System.EventHandler(this.checkBox3_CheckedChanged);
             // 
             // numericUpDown1
             // 
@@ -247,6 +244,7 @@ namespace WinFormDemo
             // vaultPanel
             // 
             this.vaultPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(39)))), ((int)(((byte)(57)))));
+            this.vaultPanel.Controls.Add(this.togglePasswordsButton);
             this.vaultPanel.Controls.Add(this.Delete);
             this.vaultPanel.Controls.Add(this.Passwords);
             this.vaultPanel.Controls.Add(this.copyHintLabel);
@@ -256,6 +254,21 @@ namespace WinFormDemo
             this.vaultPanel.Name = "vaultPanel";
             this.vaultPanel.Size = new System.Drawing.Size(439, 622);
             this.vaultPanel.TabIndex = 15;
+            // 
+            // togglePasswordsButton
+            // 
+            this.togglePasswordsButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(124)))), ((int)(((byte)(92)))), ((int)(((byte)(255)))));
+            this.togglePasswordsButton.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.togglePasswordsButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.togglePasswordsButton.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.togglePasswordsButton.ForeColor = System.Drawing.Color.White;
+            this.togglePasswordsButton.Location = new System.Drawing.Point(192, 543);
+            this.togglePasswordsButton.Name = "togglePasswordsButton";
+            this.togglePasswordsButton.Size = new System.Drawing.Size(113, 35);
+            this.togglePasswordsButton.TabIndex = 10;
+            this.togglePasswordsButton.Text = "Show/Hide";
+            this.togglePasswordsButton.UseVisualStyleBackColor = false;
+            this.togglePasswordsButton.Click += new System.EventHandler(this.ShowHide_Click);
             // 
             // Delete
             // 
@@ -313,9 +326,9 @@ namespace WinFormDemo
             this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(168)))), ((int)(((byte)(172)))), ((int)(((byte)(190)))));
             this.label5.Location = new System.Drawing.Point(24, 102);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(97, 15);
+            this.label5.Size = new System.Drawing.Size(72, 15);
             this.label5.TabIndex = 14;
-            this.label5.Text = "PASSWORD FOR";
+            this.label5.Text = "PASSWORD";
             // 
             // CustomPass
             // 
@@ -386,7 +399,7 @@ namespace WinFormDemo
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(18)))), ((int)(((byte)(30)))));
-            this.ClientSize = new System.Drawing.Size(894, 771);
+            this.ClientSize = new System.Drawing.Size(839, 696);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.vaultPanel);
             this.Controls.Add(this.generatorPanel);
@@ -409,6 +422,8 @@ namespace WinFormDemo
             this.ResumeLayout(false);
             this.PerformLayout();
         }
+
+        private System.Windows.Forms.Button togglePasswordsButton;
 
         private System.Timers.Timer timer1;
 
