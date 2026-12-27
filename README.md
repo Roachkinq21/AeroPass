@@ -58,9 +58,6 @@ Passwords are saved in `password.dat`, next to `WinFormDemo.exe`. It is encrypte
 
 This is an early prototype, so don't rely on it for important passwords yet.
 
-- Clicking an entry that was saved with an empty password crashes the app.
-- Status messages are hidden behind the password list. For example, nothing visible happens if you click **Generate password** without a name.
-- After you delete an entry, `password.dat` is stored as plain text until the app is closed. If the app doesn't close normally, it will fail to open the file next time.
 - The generator uses `Random`, which is not designed for creating secure passwords.
 
 ## Troubleshooting
